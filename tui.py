@@ -65,7 +65,7 @@ def confirm_response(option):
         return None
 
 # menu option a
-def view_data():
+def view_data(data ):
     show_menu = str(input("""Please enter one of the following options:
         [A] View Reviews by Park
         [B] Number of Reviews by Park and Reviewer Location
@@ -75,10 +75,36 @@ def view_data():
         """))
     sanitise(show_menu)
     if confirm_response(show_menu) == True:
-        if show_menu == "x":
-            return None
-        elif show_menu == "a":
-            reviews_by_park("Hong Kong", "California", "Paris")
+        if len(show_menu) > 1:
+            print("Invalid Input - input can only be one character corresponding to a menu option")
+            view_data(data)
+        else:
+            return show_menu
+
+
+#view_data option A menu
+def reviews_by_park(park1, park2, park3):
+    which = str(input(f"""Which park would you like to see reviews for?
+    [A] $(park1)
+    [B] $(park2)
+    [C] $(park3)
+    [X] Exit
+     """))
+    sanitise(which)
+    return which 
+# View data option A functionality - ask if this should be in process?
+def print_all_reviews(file, park)
+    reader = csv.reader(file)
+    # header variable
+    header = next(reader)
+    for line in reader:
+        if line[4] == park:
+            print(line)
+
+
+# def number_of_reviews(park, reviewer):
+
+
 
 #menu option b
 def visualise_data():
@@ -89,36 +115,3 @@ def visualise_data():
         [C] Most Popular Month by Park
         [X] Exit
         """))
-#view_data option A menu
-def reviews_by_park(park1, park2, park3):
-    which = str(input(f"""Which park would you like to see reviews for?
-    [A] $(park1)
-    [B] $(park2)
-    [C] $(park3)
-    [X] Exit
-     """))
-    sanitise(which)
-    if which == "x"
-        return 0
-    elif which == "a":
-        # print all records with location = hongkong
-        print_all_reviews(Disneyland_HongKong)
-    elif which = "b":
-        print_all_reviews
-    elif which = "c"
-        #Paris
-    else:
-        print("Invalid option - please enter a valid input (A/X")
-        reviews_by_park(park1)
-
-# View data option A functionality - ask if this should be in process?
-def print_all_reviews(park)
-    with open("data/disneyland_reviews.csv") as f:
-        reader = csv.reader(f)
-        # header variable
-        header = next(reader)
-        for line in reader:
-            if line[4] == park:
-                print(line)
-
-def number_of_reviews(park, reviewer):

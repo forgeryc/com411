@@ -12,7 +12,7 @@ import process
 import visual
 
 tui.title_screen("Disneyland Review Analyser")
-process.open_file()
+data = process.open_file()
 if tui.menu("View Data", "Visualise Data") == "a":
         tui.view_data()
 else:

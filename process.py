@@ -7,15 +7,17 @@ import csv
 
 
 def open_file():
-    with open("data/disneyland_reviews.csv") as d:
+    records = []
+    with open("project_template/data/disneyland_reviews.csv") as d:
         reader = csv.reader(d)
         header = next(reader)
-        rows = number_of_rows(d)
+        for row in reader:
+            records.append(row)
+    return records
+print(open_file())
 
-    print("Data read.")
-    print(f"Data has {rows} rows")
-
-    d.close()
+# def find_parks(records):
+    
 
 
 def number_of_rows(file):
