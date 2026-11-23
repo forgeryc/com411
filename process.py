@@ -8,16 +8,24 @@ import csv
 
 def open_file():
     records = []
-    with open("project_template/data/disneyland_reviews.csv") as d:
+    with open("data/disneyland_reviews.csv") as d:
         reader = csv.reader(d)
         header = next(reader)
         for row in reader:
             records.append(row)
     return records
-print(open_file())
 
-# def find_parks(records):
-    
+
+def find_parks(records):
+    header = records[0]
+    foundParks = []
+    newPark = records[1][4]
+    foundParks.append(newPark)
+    for row in range(len(records)):
+        if records[row][4] != newPark:
+            newPark = records[row][4]
+            foundParks.append(newPark)
+    return foundParks
 
 
 def number_of_rows(file):

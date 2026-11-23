@@ -13,7 +13,18 @@ import visual
 
 tui.title_screen("Disneyland Review Analyser")
 data = process.open_file()
+tui.print_number_of_rows(process.number_of_rows(data))
+viewSubChoice = ""
+visualSubChoice = ""
 if tui.menu("View Data", "Visualise Data") == "a":
-        tui.view_data()
+        viewSubChoice = tui.view_data(data)
 else:
-        tui.visualise_data()
+        visualSubChoice = tui.visualise_data(data)
+
+if viewSubChoice != "" and viewSubChoice != "x":
+        if viewSubChoice == "a":
+                # find_parks will return a list of parks
+                parks = process.find_parks(data)
+                choiceOfPark = tui.reviews_by_park(parks[0], parks[1], parks[2])
+                tui.print_all_reviews(data, choiceOfPark)
+

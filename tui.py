@@ -65,7 +65,7 @@ def confirm_response(option):
         return None
 
 # menu option a
-def view_data(data ):
+def view_data(data):
     show_menu = str(input("""Please enter one of the following options:
         [A] View Reviews by Park
         [B] Number of Reviews by Park and Reviewer Location
@@ -85,19 +85,20 @@ def view_data(data ):
 #view_data option A menu
 def reviews_by_park(park1, park2, park3):
     which = str(input(f"""Which park would you like to see reviews for?
-    [A] $(park1)
-    [B] $(park2)
-    [C] $(park3)
+    [A] {park1}
+    [B] {park2}
+    [C] {park3}
     [X] Exit
      """))
     sanitise(which)
     return which 
 # View data option A functionality - ask if this should be in process?
-def print_all_reviews(file, park)
-    reader = csv.reader(file)
+def print_all_reviews(file, park):
     # header variable
-    header = next(reader)
-    for line in reader:
+    header = file[0]
+    print(header)
+    # TODO :fix this iterator 
+    for line in range(len(file)) +1:
         if line[4] == park:
             print(line)
 
@@ -115,3 +116,6 @@ def visualise_data():
         [C] Most Popular Month by Park
         [X] Exit
         """))
+
+def print_number_of_rows(number):
+    print(f"There are {number} rows in the file.")
