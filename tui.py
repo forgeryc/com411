@@ -6,7 +6,6 @@ A function may also need to format and/or structure a response e.g. return a lis
 Any errors or invalid inputs should be handled appropriately.
 Please note that you do not need to read the data file or perform any other such processing in this module.
 """
-import csv
 
 
 def sanitise(input):
@@ -91,16 +90,22 @@ def reviews_by_park(park1, park2, park3):
     [X] Exit
      """))
     sanitise(which)
-    return which 
+    if which == "a":
+        return park1
+    elif which == "b":
+        return park2
+    elif which == "c":
+        return park3
+    else:
+        return 0
 # View data option A functionality - ask if this should be in process?
-def print_all_reviews(file, park):
+def print_all_reviews(file, park, header):
     # header variable
-    header = file[0]
     print(header)
-    # TODO :fix this iterator 
-    for line in range(len(file)) +1:
-        if line[4] == park:
-            print(line)
+    for line in range(len(file)):
+        if file[line][4] == park:
+            thisline = file[line]
+            print(",".join(thisline))
 
 
 # def number_of_reviews(park, reviewer):

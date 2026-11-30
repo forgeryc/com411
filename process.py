@@ -6,6 +6,7 @@ It is likely that most sections will require functions to be placed in this modu
 import csv
 
 
+
 def open_file():
     records = []
     with open("data/disneyland_reviews.csv") as d:
@@ -13,8 +14,7 @@ def open_file():
         header = next(reader)
         for row in reader:
             records.append(row)
-    return records
-
+    return records, header
 
 def find_parks(records):
     header = records[0]

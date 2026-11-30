@@ -12,7 +12,7 @@ import process
 import visual
 
 tui.title_screen("Disneyland Review Analyser")
-data = process.open_file()
+data, header = process.open_file()
 tui.print_number_of_rows(process.number_of_rows(data))
 viewSubChoice = ""
 visualSubChoice = ""
@@ -26,5 +26,5 @@ if viewSubChoice != "" and viewSubChoice != "x":
                 # find_parks will return a list of parks
                 parks = process.find_parks(data)
                 choiceOfPark = tui.reviews_by_park(parks[0], parks[1], parks[2])
-                tui.print_all_reviews(data, choiceOfPark)
+                tui.print_all_reviews(data, choiceOfPark, header)
 
