@@ -17,9 +17,8 @@ def open_file():
     return records, header
 
 def find_parks(records):
-    header = records[0]
     foundParks = []
-    newPark = records[1][4]
+    newPark = records[0][4]
     foundParks.append(newPark)
     for row in range(len(records)):
         if records[row][4] != newPark:
@@ -27,6 +26,13 @@ def find_parks(records):
             foundParks.append(newPark)
     return foundParks
 
+def find_locations(records):
+    first_location = records[0][3]
+    found_locations = [first_location]
+    for row in range(len(records)):
+        if records[row][3] not in found_locations:
+            found_locations.append(records[row][3])
+    return found_locations
 
 def number_of_rows(file):
     for i, _ in enumerate(file):

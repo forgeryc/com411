@@ -108,7 +108,12 @@ def print_all_reviews(file, park, header):
             print(",".join(thisline))
 
 
-# def number_of_reviews(park, reviewer):
+
+# TODO: Need to pass parks as a joined together list and locations to the park and location functionality function - maybe even change it to a joined list above too
+#def reviews_by_park_and_location()
+
+#def print_reviews_by_park_and_location(park1, park2, park3):
+
 
 
 
