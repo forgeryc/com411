@@ -39,4 +39,10 @@ def number_of_rows(file):
         pass
     return i + 1
 
+def sanitise(input):
+    # .lower() converts the inputs to lowercase for Sanitisation
+    # .strip() removes whitespace for sanitisation
+    input.lower()
+    input.strip()
+    return input
 
