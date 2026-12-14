@@ -8,11 +8,7 @@ Please note that you do not need to read the data file or perform any other such
 """
 
 
-def sanitise(input):
-    # .lower() converts the inputs to lowercase for Sanitisation
-    # .strip() removes whitespace for sanitisation
-    input.lower()
-    input.strip()
+import process
 
 def title_screen(title):
     dashes = ""
@@ -34,7 +30,7 @@ def menu(choice1, choice2):
     [B] {choice2}
     [X] Exit
     """))
-    sanitise(show_menu)
+    show_menu = process.sanitise(show_menu)
     if confirm_response(show_menu) == True:
         if show_menu == "x":
             return None
@@ -72,7 +68,7 @@ def view_data(data):
         [D] Average Score per Park by Reviewer Location
         [X] Exit
         """))
-    sanitise(show_menu)
+    show_menu = process.sanitise(show_menu)
     if confirm_response(show_menu) == True:
         if len(show_menu) > 1:
             print("Invalid Input - input can only be one character corresponding to a menu option")
@@ -82,20 +78,19 @@ def view_data(data):
 
 
 #view_data option A menu
-def reviews_by_park(park1, park2, park3):
-    which = str(input(f"""Which park would you like to see reviews for?
-    [A] {park1}
-    [B] {park2}
-    [C] {park3}
-    [X] Exit
-     """))
-    sanitise(which)
+def reviews_by_park(parks):
+    print("Which park would you like to see reviews for?")
+    alphabet = "abcdefghijklmnopqrstuvw"
+    for i in range(len(parks)):
+        print(f" [{alphabet[i]}] {parks[i]}")
+    which = str(input("[X] Exit"))
+    which = process.sanitise(which)
     if which == "a":
-        return park1
+        return parks[0]
     elif which == "b":
-        return park2
+        return parks[1]
     elif which == "c":
-        return park3
+        return parks[2]
     else:
         return 0
 # View data option A functionality - ask if this should be in process?
@@ -110,9 +105,8 @@ def print_all_reviews(file, park, header):
 
 
 # TODO: Need to pass parks as a joined together list and locations to the park and location functionality function - maybe even change it to a joined list above too
-#def reviews_by_park_and_location()
+#def reviews_by_park_and_location(parks, locations):
 
-#def print_reviews_by_park_and_location(park1, park2, park3):
 
 
 

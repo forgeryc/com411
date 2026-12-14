@@ -25,8 +25,8 @@ if viewSubChoice != "" and viewSubChoice != "x":
         parks = process.find_parks(data)
         if viewSubChoice == "a":
                 # find_parks will return a list of parks
-                choiceOfPark = tui.reviews_by_park(parks[0], parks[1], parks[2])
+                choiceOfPark = tui.reviews_by_park(parks)
                 tui.print_all_reviews(data, choiceOfPark, header)
         elif viewSubChoice == "b":
                 locations = process.find_locations(data)
-                choiceOfLocation = tui.
+                #choiceOfLocation = tui.reviews_by_park_and_location(parks, locations)
